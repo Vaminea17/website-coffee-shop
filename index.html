@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Coffee Shop - Advanced SPA Assignment</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #fcfdfd;
+        }
+
+        .navbar-brand {
+            font-size: 1.6rem;
+            color: #ffc107 !important;
+        }
+
+        /* Hero Banner Carousel */
+        .carousel-item {
+            height: 75vh;
+            min-height: 450px;
+            background: no-repeat center center/cover;
+        }
+        .carousel-caption {
+            bottom: 30%;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        /* Menu Styling */
+        .menu-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+        .menu-card img {
+            height: 230px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        /* Best Seller Badge */
+        .badge-best-seller {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: #dc3545;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Utilities */
+        .bg-coffee-light { background-color: #fbf8f3; }
+        .section-padding { padding: 70px 0; }
+        .category-btn.active { background-color: #ffc107 !important; color: #000 !important; border-color: #ffc107 !important; }
+        
+        footer {
+            background-color: #120b04;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#home"><i class="fas fa-coffee text-warning me-2"></i>CAFÉ AMOUR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-uppercase fw-semibold align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <button class="btn btn-warning position-relative rounded-pill px-4 text-dark fw-bold" onclick="openCartModal()">
+                            <i class="fas fa-shopping-basket me-2"></i>Cart
+                            <span id="cartCounter" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="home">
+        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1498804103079-a6351b050096?q=80&w=1600');">
+                    <div class="carousel-caption">
+                        <h1 class="display-4 fw-bold text-warning">Premium Roasted Coffee</h1>
+                        <p class="lead">Experience the finest selection of freshly brewed coffee beans everyday.</p>
+                        <a href="#menu" class="btn btn-warning fw-bold rounded-pill px-4 py-2">Order Online</a>
+                    </div>
+                </div>
+                <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1600');">
+                    <div class="carousel-caption">
+                        <h1 class="display-4 fw-bold text-warning">Cozy Atmosphere</h1>
+                        <p class="lead">A perfect ambiance designed for your remote work and friendly gatherings.</p>
+                        <a href="#menu" class="btn btn-warning fw-bold rounded-pill px-4 py-2">Explore Menu</a>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+        </div>
+
+        <section class="section-padding container text-center">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <h2 class="fw-bold mb-3 text-uppercase text-dark">Welcome to Café Amour</h2>
+                    <div class="mx-auto bg-warning mb-4" style="height: 3px; width: 80px;"></div>
+                    <p class="text-secondary lead">We deliver exceptional beverages and delicate pastries crafted with passion, premium ingredients, and love for our wonderful customers.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding bg-coffee-light">
+            <div class="container text-center">
+                <h2 class="fw-bold mb-5 text-uppercase">Our Best Sellers</h2>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-3">
+                        <div class="p-3 bg-white rounded-4 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=400" class="img-fluid rounded-3 mb-3" alt="Latte">
+                            <h5 class="fw-bold mb-0">Iced Latte</h5>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="p-3 bg-white rounded-4 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=400" class="img-fluid rounded-3 mb-3" alt="Cappuccino">
+                            <h5 class="fw-bold mb-0">Cappuccino</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding container text-center">
+            <h2 class="fw-bold mb-5 text-uppercase">Featured Categories</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="p-4 bg-dark text-white rounded-4">
+                        <i class="fas fa-coffee fa-3x text-warning mb-3"></i>
+                        <h4>Premium Coffee</h4>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 bg-dark text-white rounded-4">
+                        <i class="fas fa-leaf fa-3x text-warning mb-3"></i>
+                        <h4>Organic Tea</h4>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 bg-dark text-white rounded-4">
+                        <i class="fas fa-birthday-cake fa-3x text-warning mb-3"></i>
+                        <h4>Fresh Pastries</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding bg-light">
+            <div class="container text-center">
+                <h2 class="fw-bold mb-5 text-uppercase">What Customers Say</h2>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-5">
+                        <div class="card p-4 border-0 shadow-sm rounded-4 text-start">
+                            <p class="fst-italic text-muted">"The coffee has an incredibly rich aroma, and the ambiance is very peaceful and comfortable for remote work. The staff are incredibly friendly too."</p>
+                            <h6 class="fw-bold text-warning mb-0">- Manit Sok</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="card p-4 border-0 shadow-sm rounded-4 text-start">
+                            <p class="fst-italic text-muted">"Best matcha latte and chocolate lava cake in town! The online custom order checkout system is smooth and efficient."</p>
+                            <h6 class="fw-bold text-warning mb-0">- John Doe</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="about" class="section-padding container">
+        <div class="row align-items-center mb-5">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=600" class="img-fluid rounded-4 shadow" alt="Our Story">
+            </div>
+            <div class="col-md-6 ps-md-5">
+                <h2 class="fw-bold mb-3 text-uppercase">Our Story</h2>
+                <p class="text-secondary lead fs-6">Established in 2026, Café Amour was born out of a genuine passion for premium coffee beans and a vision to create a vibrant space providing the finest quality drinks to our community.</p>
+                <p class="text-secondary">Every bean is handpicked and carefully roasted by our expert baristas to ensure that every cup you receive is full of flavor and vitality.</p>
+            </div>
+        </div>
+        <div class="row g-4 text-center mt-4">
+            <div class="col-md-4">
+                <div class="p-4 bg-light rounded-4 shadow-sm h-100">
+                    <h5 class="fw-bold text-warning mb-3"><i class="fas fa-bullseye me-2"></i>Mission</h5>
+                    <p class="small text-muted mb-0">To source the highest quality natural ingredients and deliver exceptional specialty drinks with top-tier customer hospitality.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 bg-light rounded-4 shadow-sm h-100">
+                    <h5 class="fw-bold text-warning mb-3"><i class="fas fa-eye me-2"></i>Vision</h5>
+                    <p class="small text-muted mb-0">To become the leading artisan coffee house recognized nationwide for exceptional taste, consistency, and community trust.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 bg-light rounded-4 shadow-sm h-100">
+                    <h5 class="fw-bold text-warning mb-3"><i class="fas fa-star me-2"></i>Why Choose Us</h5>
+                    <p class="small text-muted mb-0">World-class premium coffee beans, high-speed Wi-Fi, cozy environment, and full flexible custom drink preferences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="section-padding bg-coffee-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-uppercase">Our Premium Menu</h2>
+                <p class="text-muted">Search or filter by category. Click image to trigger full customization panel</p>
+            </div>
+
+            <div class="row g-3 justify-content-center mb-5">
+                <div class="col-md-6">
+                    <div class="input-group shadow-sm rounded-pill overflow-hidden">
+                        <span class="input-group-text bg-white border-0 ps-3"><i class="fas fa-search text-muted"></i></span>
+                        <input type="text" id="searchInput" class="form-control border-0 py-2 ps-2" placeholder="Search item by name..." onkeyup="filterMenu()">
+                    </div>
+                </div>
+                <div class="col-md-10 text-center mt-4">
+                    <button class="btn btn-outline-dark rounded-pill px-4 me-2 category-btn active" onclick="filterCategory('all', this)">All</button>
+                    <button class="btn btn-outline-dark rounded-pill px-4 me-2 category-btn" onclick="filterCategory('coffee', this)">Coffee</button>
+                    <button class="btn btn-outline-dark rounded-pill px-4 me-2 category-btn" onclick="filterCategory('tea', this)">Tea</button>
+                    <button class="btn btn-outline-dark rounded-pill px-4 category-btn" onclick="filterCategory('bakery', this)">Bakery</button>
+                </div>
+            </div>
+
+            <div class="row g-4" id="menuContainer">
+                </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding container">
+        <div class="row g-5">
+            <div class="col-md-6">
+                <h2 class="fw-bold mb-4 text-uppercase">Contact Form</h2>
+                <form onsubmit="alert('Thank you! Your contact request has been sent successfully.'); this.reset(); return false;">
+                    <div class="mb-3"><input type="text" class="form-control py-2" placeholder="Full Name" required></div>
+                    <div class="mb-3"><input type="email" class="form-control py-2" placeholder="Email Address" required></div>
+                    <div class="mb-3"><textarea class="form-control" rows="5" placeholder="Message content..." required></textarea></div>
+                    <button type="submit" class="btn btn-dark rounded-pill px-5 py-2 fw-bold">Send Message</button>
+                </form>
+            </div>
+            <div class="col-md-6 ps-md-5">
+                <h2 class="fw-bold mb-4 text-uppercase">Opening & Links</h2>
+                <div class="p-4 bg-light rounded-4">
+                    <ul class="list-unstyled mb-0 fs-6">
+                        <li class="mb-3"><i class="fas fa-clock text-warning me-3 fa-lg"></i><strong>Opening Hours:</strong> 7:00 AM - 8:00 PM</li>
+                        <li class="mb-3"><i class="fab fa-facebook text-primary me-3 fa-lg"></i><strong>Facebook:</strong> <a href="#" class="text-decoration-none text-dark fw-semibold">Café Amour Cambodia</a></li>
+                        <li class="mb-3"><i class="fas fa-envelope text-danger me-3 fa-lg"></i><strong>Email:</strong> support@cafeamour.com</li>
+                        <li class="mb-0"><i class="fas fa-phone text-success me-3 fa-lg"></i><strong>Phone:</strong> +855 12 345 678</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius:15px; overflow:hidden;">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title fw-bold" id="modalName">Customize Order</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="modalImg" src="" alt="" class="img-fluid rounded-3 mb-3 w-100" style="height:250px; object-fit:cover;">
+                    <p id="modalDesc" class="text-muted small mb-3"></p>
+                    
+                    <form id="orderForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold"><i class="fas fa-expand-alt me-1 text-warning"></i> Serving Size</label>
+                            <select id="selectSize" class="form-select" onchange="calculateItemTotal()">
+                                <option value="Regular" data-price="0">Regular (Base Price)</option>
+                                <option value="Large" data-price="0.50">Large (+ $0.50)</option>
+                            </select>
+                        </div>
+                        
+                        <div id="beverageOptions">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold"><i class="fas fa-cubes me-1 text-warning"></i> Sweetness Level</label>
+                                <select id="selectSugar" class="form-select">
+                                    <option value="100%">100% Normal</option>
+                                    <option value="50%">50% Less Sweet</option>
+                                    <option value="0%">0% No Sugar</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3" id="iceContainer">
+                                <label class="form-label fw-bold"><i class="fas fa-snowflake me-1 text-warning"></i> Ice Level</label>
+                                <select id="selectIce" class="form-select">
+                                    <option value="100%">100% Full Ice</option>
+                                    <option value="50%">50% Less Ice</option>
+                                    <option value="No Ice">No Ice</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold"><i class="fas fa-plus-circle me-1 text-warning"></i> Extra Add-ons</label>
+                            <div class="form-check">
+                                <input class="form-check-input topping-cb" type="checkbox" value="Extra Cream" data-price="0.40" id="tp1" onchange="calculateItemTotal()">
+                                <label class="form-check-label" for="tp1">Whipped Cream / Extra Sauce (+ $0.40)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input topping-cb" type="checkbox" value="Premium Topping" data-price="0.60" id="tp2" onchange="calculateItemTotal()">
+                                <label class="form-check-label" for="tp2">Chocolate Chips / Jelly (+ $0.60)</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold d-block">Quantity</label>
+                            <div class="input-group" style="width: 140px;">
+                                <button type="button" class="btn btn-outline-secondary fw-bold" onclick="updateQty(-1)">-</button>
+                                <input type="text" id="itemQty" class="form-control text-center fw-bold bg-white" value="1" readonly>
+                                <button type="button" class="btn btn-outline-secondary fw-bold" onclick="updateQty(1)">+</button>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center bg-light p-3 rounded-3">
+                            <span class="fw-bold text-secondary">Total Item Price:</span>
+                            <span class="fs-4 fw-bold text-success" id="itemTotal">$0.00</span>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-warning fw-bold text-dark rounded-pill px-4" onclick="addItemToCart()">Add To Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border-radius:15px;">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-shopping-basket text-warning me-2"></i>Your Cart Overview</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Item Name</th>
+                                    <th>Selected Specifications</th>
+                                    <th>Qty</th>
+                                    <th>Price</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cartTableBody">
+                                </tbody>
+                        </table>
+                    </div>
+                    <div id="emptyCartMessage" class="text-center py-4 text-muted d-none">Your shopping basket is empty.</div>
+                    
+                    <div class="d-flex justify-content-end align-items-center mt-3 bg-light p-3 rounded-3">
+                        <h4 class="fw-bold mb-0 me-3">Grand Total:</h4>
+                        <h3 class="fw-bold text-danger mb-0" id="cartGrandTotal">$0.00</h3>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Continue Shopping</button>
+                    <button type="button" class="btn btn-success fw-bold rounded-pill px-4" onclick="checkoutCart()">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-white text-center py-3">
+        <p class="mb-0 small">&copy; 2026 Café Amour. Complete Advanced Frontend Project.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Exactly 8 Premium Items with Mango Smoothie replaced by Chocolate Lava Cake
+        const products = [
+            { id: 1, name: "Iced Latte", category: "coffee", price: 2.50, isBestSeller: true, desc: "Rich espresso combined with cold milk over ice.", img: "https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=400" },
+            { id: 2, name: "Americano", category: "coffee", price: 2.00, isBestSeller: false, desc: "Bold espresso shots topped with fresh cold water.", img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=400" },
+            { id: 3, name: "Cappuccino", category: "coffee", price: 2.75, isBestSeller: true, desc: "Espresso with balanced smooth thick frothed milk foam.", img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=400" },
+            { id: 4, name: "Caramel Macchiato", category: "coffee", price: 3.20, isBestSeller: false, desc: "Espresso with creamy vanilla milk, drizzled with caramel sauce.", img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=400" },
+            { id: 5, name: "Matcha Latte", category: "tea", price: 3.00, isBestSeller: true, desc: "Premium Uji matcha whisked with creamy steamed/iced milk.", img: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=400" },
+            { id: 6, name: "Peach Black Tea", category: "tea", price: 2.50, isBestSeller: false, desc: "Refreshing organic black tea infused with aromatic peach essence.", img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?q=80&w=400" },
+            { id: 7, name: "Chocolate Lava Cake", category: "bakery", price: 3.75, isBestSeller: false, desc: "Rich decadent chocolate cake with a warm flowing fudge center.", img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=400" },
+            { id: 8, name: "Strawberry Blast", category: "smoothie", price: 3.50, isBestSeller: true, desc: "Fresh red strawberries blended thick with signature sweet yogurt.", img: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?q=80&w=400" }
+        ];
+
+        let cart = [];
+        let currentProduct = null;
+        let selectedCategory = 'all';
+
+        function displayMenu() {
+            const container = document.getElementById('menuContainer');
+            container.innerHTML = "";
+            const searchVal = document.getElementById('searchInput').value.toLowerCase();
+
+            products.forEach(p => {
+                if (selectedCategory !== 'all' && p.category !== selectedCategory) return;
+                if (searchVal && !p.name.toLowerCase().includes(searchVal)) return;
+
+                let bestSellerTag = p.isBestSeller ? `<span class="badge-best-seller"><i class="fas fa-fire me-1"></i>Best Seller</span>` : '';
+                
+                container.innerHTML += `
+                    <div class="col-md-3">
+                        <div class="card menu-card h-100 shadow-sm">
+                            ${bestSellerTag}
+                            <img src="${p.img}" class="card-img-top" alt="${p.name}" onclick="openDetailModal(${p.id})">
+                            <div class="card-body text-center d-flex flex-column justify-content-between">
+                                <div>
+                                    <h5 class="card-title fw-bold">${p.name}</h5>
+                                    <p class="card-text text-muted small">${p.desc}</p>
+                                </div>
+                                <div class="mt-3">
+                                    <h4 class="text-success fw-bold mb-3">$${p.price.toFixed(2)}</h4>
+                                    <button class="btn btn-dark w-100 rounded-pill fw-semibold" onclick="openDetailModal(${p.id})">Configure & Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterMenu() { displayMenu(); }
+        
+        function filterCategory(cat, btn) {
+            selectedCategory = cat;
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            displayMenu();
+        }
+
+        let prodModal = new bootstrap.Modal(document.getElementById('productModal'));
+
+        function openDetailModal(id) {
+            currentProduct = products.find(p => p.id === id);
+            document.getElementById('modalName').innerText = currentProduct.name;
+            document.getElementById('modalImg').src = currentProduct.img;
+            document.getElementById('modalDesc').innerText = currentProduct.desc;
+            document.getElementById('itemQty').value = 1;
+            
+            document.getElementById('selectSize').value = "Regular";
+            document.getElementById('selectSugar').value = "100%";
+            document.getElementById('selectIce').value = "100%";
+            document.querySelectorAll('.topping-cb').forEach(cb => cb.checked = false);
+
+            // Hide ice/sugar options if item is a bakery item
+            const bevOptions = document.getElementById('beverageOptions');
+            if (currentProduct.category === 'bakery') {
+                bevOptions.style.display = 'none';
+            } else {
+                bevOptions.style.display = 'block';
+            }
+
+            calculateItemTotal();
+            prodModal.show();
+        }
+
+        function updateQty(val) {
+            let qtyInput = document.getElementById('itemQty');
+            let curr = parseInt(qtyInput.value) + val;
+            if (curr >= 1) {
+                qtyInput.value = curr;
+                calculateItemTotal();
+            }
+        }
+
+        function calculateItemTotal() {
+            if (!currentProduct) return;
+            let basePrice = currentProduct.price;
+            
+            let sizeSelect = document.getElementById('selectSize');
+            let sizeExtra = parseFloat(sizeSelect.options[sizeSelect.selectedIndex].getAttribute('data-price'));
+            
+            let toppingExtra = 0;
+            document.querySelectorAll('.topping-cb:checked').forEach(cb => {
+                toppingExtra += parseFloat(cb.getAttribute('data-price'));
+            });
+
+            let qty = parseInt(document.getElementById('itemQty').value);
+            let total = (basePrice + sizeExtra + toppingExtra) * qty;
+            
+            document.getElementById('itemTotal').innerText = `$${total.toFixed(2)}`;
+        }
+
+        function addItemToCart() {
+            let qty = parseInt(document.getElementById('itemQty').value);
+            let size = document.getElementById('selectSize').value;
+            
+            let sugar = currentProduct.category === 'bakery' ? 'N/A' : document.getElementById('selectSugar').value;
+            let ice = currentProduct.category === 'bakery' ? 'N/A' : document.getElementById('selectIce').value;
+            
+            let toppings = [];
+            document.querySelectorAll('.topping-cb:checked').forEach(cb => toppings.push(cb.value));
+
+            let sizeSelect = document.getElementById('selectSize');
+            let sizeExtra = parseFloat(sizeSelect.options[sizeSelect.selectedIndex].getAttribute('data-price'));
+            
+            let toppingExtra = 0;
+            document.querySelectorAll('.topping-cb:checked').forEach(cb => { toppingExtra += parseFloat(cb.getAttribute('data-price')); });
+            
+            let finalUnitPrice = currentProduct.price + sizeExtra + toppingExtra;
+            let finalSubTotal = finalUnitPrice * qty;
+
+            let cartItem = {
+                id: Date.now(),
+                name: currentProduct.name,
+                size: size,
+                sugar: sugar,
+                ice: ice,
+                toppings: toppings.join(', ') || 'None',
+                qty: qty,
+                totalPrice: finalSubTotal
+            };
+
+            cart.push(cartItem);
+            updateCartUI();
+            prodModal.hide();
+        }
+
+        function updateCartUI() {
+            let count = cart.reduce((acc, obj) => acc + obj.qty, 0);
+            document.getElementById('cartCounter').innerText = count;
+
+            const tbody = document.getElementById('cartTableBody');
+            tbody.innerHTML = "";
+            let grandTotal = 0;
+
+            if (cart.length === 0) {
+                document.getElementById('emptyCartMessage').classList.remove('d-none');
+            } else {
+                document.getElementById('emptyCartMessage').classList.add('d-none');
+                cart.forEach(item => {
+                    grandTotal += item.totalPrice;
+                    tbody.innerHTML += `
+                        <tr>
+                            <td><strong class="text-dark">${item.name}</strong></td>
+                            <td class="small text-muted">
+                                Size: ${item.size} | Sweetness: ${item.sugar} | Ice: ${item.ice} <br>
+                                Extras: <span class="text-warning fw-semibold">${item.toppings}</span>
+                            </td>
+                            <td>${item.qty}</td>
+                            <td class="fw-bold text-success">$${item.totalPrice.toFixed(2)}</td>
+                            <td><button class="btn btn-sm btn-danger rounded-circle" onclick="removeFromCart(${item.id})"><i class="fas fa-trash-alt"></i></button></td>
+                        </tr>
+                    `;
+                });
+            }
+            document.getElementById('cartGrandTotal').innerText = `$${grandTotal.toFixed(2)}`;
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        let cModal = new bootstrap.Modal(document.getElementById('cartModal'));
+        function openCartModal() {
+            updateCartUI();
+            cModal.show();
+        }
+
+        function checkoutCart() {
+            if (cart.length > 0) {
+                alert('Checkout Successful! Thank you for ordering from Café Amour.');
+                cart = [];
+                updateCartUI();
+                cModal.hide();
+            } else {
+                alert('Your cart is empty! Please add some items first.');
+            }
+        }
+
+        window.onload = function() { displayMenu(); };
+    </script>
+</body>
+</html>
